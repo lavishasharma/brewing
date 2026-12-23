@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/*
+ * The look borrows from metro signage: near-black boards, one signal-yellow
+ * line, white lettering. Circles are places, squares are festival stalls.
+ */
+:root {
+  color-scheme: light dark;
+
+  --paper: #f2f4f7;
+  --card: #ffffff;
+  --ink: #12161c;
+  --soft: #535e6c;
+  --rule: #d5dbe3;
+
+  --signal: #ffc800;
+  --on-signal: #12161c;
+
+  --board: #12161c;
+  --board-raised: #1e242d;
+  --on-board: #f4f6f8;
+  --board-soft: #a9b4c2;
+  --board-rule: #343d4a;
+
+  --cafe: #0b7285;
+  --restaurant: #c92a2a;
+  --quick-bite: #b8500a;
+  --dessert: #ad2473;
+  --bar: #5f3dc4;
+  --on-category: #ffffff;
+
+  --good: #1b7340;
+  --warn: #8a5000;
+  --bad: #b92530;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0d1014;
+    --card: #161a20;
+    --ink: #eef1f5;
+    --soft: #9da8b7;
+    --rule: #2a313b;
+
+    --board: #1a1f27;
+    --board-raised: #252c36;
+    --board-rule: #3a4452;
+
+    --cafe: #3bb3c9;
+    --restaurant: #ff7070;
+    --quick-bite: #f59244;
+    --dessert: #ea74b6;
+    --bar: #a48df5;
+    --on-category: #12161c;
+
+    --good: #5fcb8b;
+    --warn: #f0b255;
+    --bad: #ff8089;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --color-board: var(--board);
+  --color-board-raised: var(--board-raised);
+  --color-on-board: var(--on-board);
+  --color-board-soft: var(--board-soft);
+  --color-board-rule: var(--board-rule);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--signal);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+@utility input {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--card);
+  padding: 0.5rem 0.75rem;
+  color: var(--ink);
+  &::placeholder {
+    color: var(--soft);
+    opacity: 0.8;
+  }
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 120ms,
+    border-color 120ms;
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+@utility btn-signal {
+  background: var(--signal);
+  color: var(--on-signal);
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--signal) 86%, white);
+  }
+}
+
+@utility btn-line {
+  border-color: var(--rule);
+  background: var(--card);
+  color: var(--ink);
+  &:hover:not(:disabled) {
+    border-color: var(--soft);
+  }
+}
+
+@utility btn-board {
+  border-color: var(--board-soft);
+  color: var(--on-board);
+  &:hover:not(:disabled) {
+    background: var(--board-raised);
+  }
+}
+
+/* The hero's line draws itself once, station by station. */
+@keyframes draw-line {
+  from {
+    transform: scale(var(--from-x, 1), var(--from-y, 1));
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* The map library only ships light controls. */
+@media (prefers-color-scheme: dark) {
+  .maplibregl-map .maplibregl-ctrl-group.maplibregl-ctrl,
+  .maplibregl-map .maplibregl-ctrl-attrib.maplibregl-ctrl {
+    background: var(--card);
+    color: var(--ink);
+    & a {
+      color: inherit;
+    }
+    & button + button {
+      border-color: var(--rule);
+    }
+  }
+  .maplibregl-ctrl-icon,
+  .maplibregl-map .maplibregl-ctrl-attrib-button {
+    filter: invert(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,89 @@
+import { Car, Footprints } from "lucide-react";
+import Link from "next/link";
+import type { Category } from "@/lib/categories";
+import { formatDistance, type LatLng, walkingMeters, walkingMinutes } from "@/lib/geo";
+import { formatClock } from "@/lib/time";
+import { CategoryMark } from "./category-mark";
+
+export type LineStop = LatLng & {
+  key: string;
+  name: string;
+  href: string;
+  category: Category;
+  kind: "place" | "kiosk";
+  /** "HH:MM" */
+  time: string | null;
+  /** One line under the name. */
+  detail: string;
+  tag?: React.ReactNode;
+  body?: React.ReactNode;
+};
+
+/** Beyond this most people would rather ride. */
+const WALKABLE_MIN = 35;
+
+/** A day out as a metro line: one station per stop, with the walk in between. */
+export function TrailLine({
+  stops,
+  heading: Heading = "h3",
+}: {
+  stops: LineStop[];
+  /** The level that follows the heading above the line. */
+  heading?: "h2" | "h3";
+}) {
+  return (
+    <ol>
+      {stops.map((stop, i) => {
+        const next = stops[i + 1];
+        return (
+          <li
+            key={stop.key}
+            id={`stop-${i + 1}`}
+            className="relative grid scroll-mt-6 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4"
+          >
+            {next && (
+              <span
+                aria-hidden
+                className="absolute top-5 -bottom-5 left-5 w-2 -translate-x-1/2 bg-signal"
+              />
+            )}
+            <span
+              className={`relative h-fit bg-paper p-0.5 ${stop.kind === "place" ? "rounded-full" : "rounded-xl"}`}
+            >
+              <CategoryMark category={stop.category} kind={stop.kind} />
+            </span>
+            <div className={next ? "pb-9" : ""}>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                {stop.time && (
+                  <span className="font-semibold tabular-nums">{formatClock(stop.time)}</span>
+                )}
+                <Heading className="text-xl leading-tight font-bold tracking-tight">
+                  <Link href={stop.href} className="underline-offset-4 hover:underline">
+                    {stop.name}
+                  </Link>
+                </Heading>
+                {stop.tag}
+              </div>
+              <p className="text-sm text-soft">{stop.detail}</p>
+              {stop.body}
+              {next && <Leg from={stop} to={next} />}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function Leg({ from, to }: { from: LatLng; to: LatLng }) {
+  const minutes = walkingMinutes(from, to);
+  const distance = formatDistance(walkingMeters(from, to));
+  const walkable = minutes <= WALKABLE_MIN;
+  const Icon = walkable ? Footprints : Car;
+  return (
+    <p className="mt-4 flex items-center gap-1.5 text-sm text-soft">
+      <Icon aria-hidden size={15} />
+      {walkable ? `${minutes} min walk, ${distance}` : `${distance} away, take an auto or the metro`}
+    </p>
+  );
+}

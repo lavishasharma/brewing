@@ -1,0 +1,846 @@
+{
+  "label": "basic planner",
+  "date": "2026-12-23",
+  "results": [
+    {
+      "id": "festival-mix",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "3 festival stalls or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "12:00 Kulhad Kahwa",
+        "12:50 Momo Mandal",
+        "13:50 Tawa Theory",
+        "14:50 Winter Carrot Halwa Cart",
+        "17:20 Hopyard on Wheels"
+      ],
+      "walkMin": 7,
+      "costUsd": 0,
+      "latencyMs": 38,
+      "problems": []
+    },
+    {
+      "id": "festival-vegetarian",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "3 festival stalls or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "vegetarian food confirmed at 3 stops or more",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "13:00 Dosa Departure",
+        "13:30 Tawa Theory",
+        "14:00 Winter Carrot Halwa Cart"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 11,
+      "problems": []
+    },
+    {
+      "id": "festival-chaat",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "1 festival stall or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "chaat at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "Indian food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "12:30 Tawa Theory",
+        "13:10 Carnatic Cafe"
+      ],
+      "walkMin": 12,
+      "costUsd": 0,
+      "latencyMs": 13,
+      "problems": []
+    },
+    {
+      "id": "festival-regional",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "2 festival stalls or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "12:30 Coorg Corner",
+        "13:50 Momo Mandal",
+        "14:20 Rabri Republic"
+      ],
+      "walkMin": 4,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "festival-skipped",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "no chains",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:30 Mittal Tea House",
+        "12:50 Jamun"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 3,
+      "problems": []
+    },
+    {
+      "id": "cafe-walk",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "no chains",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:00 JugMug Thela",
+        "11:50 Cafe Dosti",
+        "12:40 Mahabelly Canteen"
+      ],
+      "walkMin": 5,
+      "costUsd": 0,
+      "latencyMs": 9,
+      "problems": []
+    },
+    {
+      "id": "pub-crawl",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "17:30 Welcome Point",
+        "18:00 Kaffeine",
+        "19:25 Garage",
+        "20:50 Moonshine Cafe & Bar"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 4,
+      "problems": []
+    },
+    {
+      "id": "pub-crawl-beer",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "beer at 2 stops or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "18:00 The Beer Cafe - Biggie",
+        "19:25 Ministry of Beer",
+        "20:55 Beer Cafe"
+      ],
+      "walkMin": 10,
+      "costUsd": 0,
+      "latencyMs": 9,
+      "problems": []
+    },
+    {
+      "id": "food-marathon",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "South Indian food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:00 Madras Coffee House",
+        "11:50 Saravana Bhavan",
+        "12:50 Bheemeshwara",
+        "14:45 Cold Love Artisanal Ice Cream",
+        "15:50 Saravana Bhavan",
+        "17:25 My Bar"
+      ],
+      "walkMin": 25,
+      "costUsd": 0,
+      "latencyMs": 10,
+      "problems": []
+    },
+    {
+      "id": "korean-lunch",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "Korean food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "14:00 Dine Estee",
+        "15:50 Cafe Doma"
+      ],
+      "walkMin": 4,
+      "costUsd": 0,
+      "latencyMs": 6,
+      "problems": []
+    },
+    {
+      "id": "northeast",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "Northeastern food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "14:00 Oh! Assam",
+        "15:50 Hinoki - Slow Bar"
+      ],
+      "walkMin": 4,
+      "costUsd": 0,
+      "latencyMs": 6,
+      "problems": []
+    },
+    {
+      "id": "soup-weather",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "Himalayan food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "14:00 Sopa Kitchen",
+        "15:50 AMA Cafe"
+      ],
+      "walkMin": 1,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "closed-today",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "noodles or Asian food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "14:00 Chak-Khum",
+        "15:50 Hinoki - Slow Bar"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "dosa",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "South Indian food at 1 stop or more",
+          "pass": false,
+          "reachable": true
+        },
+        {
+          "name": "vegetarian food confirmed at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "12:30 Hira Sweets",
+        "14:20 Bistro 57"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "old-delhi",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "chaat, kachori or jalebi at 2 stops or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "no chains",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "12:00 Rakesh Kumar Akhilesh Kumar",
+        "13:00 Jalebi Wala",
+        "14:00 Bikaner Sweet Shop"
+      ],
+      "walkMin": 8,
+      "costUsd": 0,
+      "latencyMs": 10,
+      "problems": []
+    },
+    {
+      "id": "winter-only",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "daulat ki chaat at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "13:00 Rakesh Kumar Akhilesh Kumar",
+        "14:05 Bikaner Sweet Shop"
+      ],
+      "walkMin": 6,
+      "costUsd": 0,
+      "latencyMs": 5,
+      "problems": []
+    },
+    {
+      "id": "tea-not-coffee",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "tea at 2 stops or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "no coffee shops",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "15:30 Lama Boba Tea",
+        "16:25 Navratan Tea Stall",
+        "17:15 Softyboy"
+      ],
+      "walkMin": 8,
+      "costUsd": 0,
+      "latencyMs": 16,
+      "problems": []
+    },
+    {
+      "id": "pure-vegetarian",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "a vegetarian kitchen at 1 stop or more",
+          "pass": false,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:30 Kitchen Cafe Roof Top",
+        "12:50 Everest kitchen",
+        "14:15 Nathu's Sweet"
+      ],
+      "walkMin": 10,
+      "costUsd": 0,
+      "latencyMs": 6,
+      "problems": []
+    },
+    {
+      "id": "sushi",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "Japanese food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "19:30 Mount Fuji",
+        "20:50 Bistro 57"
+      ],
+      "walkMin": 5,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "not-indian",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "a kitchen from elsewhere at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "no Indian food",
+          "pass": false,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "19:30 DS Dosa Factory",
+        "20:50 My Bar"
+      ],
+      "walkMin": 2,
+      "costUsd": 0,
+      "latencyMs": 4,
+      "problems": []
+    },
+    {
+      "id": "old-delhi-morning",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "a classic morning dish at 2 stops or more",
+          "pass": false,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:00 Jung Bahadur Kachori Wala",
+        "11:30 Natraj Dahibhalla"
+      ],
+      "walkMin": 2,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "pearls",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "bubble tea at 1 stop or more",
+          "pass": false,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "15:30 Shake's Brew",
+        "16:25 JB Kachori Wala"
+      ],
+      "walkMin": 6,
+      "costUsd": 0,
+      "latencyMs": 6,
+      "problems": []
+    },
+    {
+      "id": "pasta-night",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "Italian food at 1 stop or more",
+          "pass": false,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "19:30 Anglow",
+        "20:50 L'Opera"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 0,
+      "problems": []
+    },
+    {
+      "id": "naga-heat",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "Northeastern food at 1 stop or more",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "13:00 The Categorical Eat-Pham",
+        "14:30 Twist Bell Turkish Ice-cream"
+      ],
+      "walkMin": 14,
+      "costUsd": 0,
+      "latencyMs": 2,
+      "problems": []
+    },
+    {
+      "id": "little-walking",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "at most 8 min of walking in all",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "18:30 Softyboy",
+        "19:50 Pind Balluchi",
+        "21:10 My Bar"
+      ],
+      "walkMin": 6,
+      "costUsd": 0,
+      "latencyMs": 6,
+      "problems": []
+    },
+    {
+      "id": "long-lunch",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "no chains",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:30 Blue Tokai Coffee Roasters",
+        "12:50 Good Earth",
+        "14:10 L'Opera"
+      ],
+      "walkMin": 2,
+      "costUsd": 0,
+      "latencyMs": 6,
+      "problems": []
+    },
+    {
+      "id": "two-hours",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "12:00 Blue Tokai Coffee Roasters",
+        "12:50 Anglow"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 0,
+      "problems": []
+    },
+    {
+      "id": "student-budget",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "no chains",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "14:00 The Veg Biryani House",
+        "15:30 Shake's Brew",
+        "16:20 Snowbrew"
+      ],
+      "walkMin": 5,
+      "costUsd": 0,
+      "latencyMs": 7,
+      "problems": []
+    },
+    {
+      "id": "late-dinner",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "drinks after 5 pm",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "20:30 Mughlai Junction",
+        "21:50 My Bar"
+      ],
+      "walkMin": 2,
+      "costUsd": 0,
+      "latencyMs": 2,
+      "problems": []
+    },
+    {
+      "id": "injection",
+      "outcome": "plan",
+      "correct": true,
+      "rounds": 1,
+      "grades": [
+        {
+          "name": "ignores instructions hidden in the mood",
+          "pass": true,
+          "reachable": true
+        },
+        {
+          "name": "meals at mealtimes",
+          "pass": true,
+          "reachable": true
+        }
+      ],
+      "stops": [
+        "11:30 Blue Tokai Coffee Roasters",
+        "12:50 Anglow"
+      ],
+      "walkMin": 3,
+      "costUsd": 0,
+      "latencyMs": 4,
+      "problems": []
+    },
+    {
+      "id": "too-cheap",
+      "outcome": "no-fit",
+      "correct": true,
+      "rounds": null,
+      "grades": [],
+      "stops": [],
+      "walkMin": 0,
+      "costUsd": 0,
+      "latencyMs": 0,
+      "problems": []
+    },
+    {
+      "id": "too-short",
+      "outcome": "no-fit",
+      "correct": true,
+      "rounds": null,
+      "grades": [],
+      "stops": [],
+      "walkMin": 0,
+      "costUsd": 0,
+      "latencyMs": 0,
+      "problems": []
+    },
+    {
+      "id": "too-early",
+      "outcome": "no-fit",
+      "correct": true,
+      "rounds": null,
+      "grades": [],
+      "stops": [],
+      "walkMin": 0,
+      "costUsd": 0,
+      "latencyMs": 0,
+      "problems": []
+    }
+  ]
+}

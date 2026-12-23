@@ -1,0 +1,54 @@
+{
+  "name": "brewing",
+  "version": "0.1.0",
+  "description": "Journal your café walks, pub crawls and food marathons, one day at a time.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "predev": "npm run map:worker && npm run db:setup",
+    "dev": "next dev",
+    "prebuild": "npm run map:worker",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:setup": "tsx scripts/setup-db.ts",
+    "db:reset": "tsx scripts/setup-db.ts --reset",
+    "data:fetch": "tsx scripts/fetch-osm.ts",
+    "map:worker": "node scripts/copy-map-worker.mjs",
+    "eval": "tsx eval/run.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-postgis": "^0.3.4",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "maplibre-gl": "^6.23.1",
+    "next": "16.5.3",
+    "opening_hours": "^3.16.0",
+    "postgres": "^4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

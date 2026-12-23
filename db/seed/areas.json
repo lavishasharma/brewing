@@ -1,0 +1,18 @@
+[
+  { "id": "connaught-place", "name": "Connaught Place", "lat": 28.6328, "lng": 77.21971, "radiusM": 700, "blurb": "Colonnaded circles, old coffee houses and rooftop bars" },
+  { "id": "khan-market", "name": "Khan Market", "lat": 28.60019, "lng": 77.22661, "radiusM": 450, "blurb": "Bookshops downstairs, cafés upstairs" },
+  { "id": "hauz-khas-village", "name": "Hauz Khas Village", "lat": 28.55337, "lng": 77.19409, "radiusM": 500, "blurb": "Narrow lanes beside a medieval reservoir" },
+  { "id": "humayunpur", "name": "Humayunpur", "lat": 28.56126, "lng": 77.19436, "radiusM": 500, "blurb": "Naga, Manipuri, Tibetan and Korean kitchens" },
+  { "id": "shahpur-jat", "name": "Shahpur Jat", "lat": 28.54833, "lng": 77.2141, "radiusM": 500, "blurb": "Design studios and tucked-away cafés" },
+  { "id": "lodhi-colony", "name": "Lodhi Colony", "lat": 28.5862, "lng": 77.22686, "radiusM": 650, "blurb": "Street art, and Meherchand Market next door" },
+  { "id": "chandni-chowk", "name": "Chandni Chowk", "lat": 28.65398, "lng": 77.23219, "radiusM": 750, "blurb": "Old Delhi's sweets, parathas and kebabs" },
+  { "id": "majnu-ka-tilla", "name": "Majnu ka Tilla", "lat": 28.7008, "lng": 77.2279, "radiusM": 600, "blurb": "The Tibetan colony by the Yamuna" },
+  { "id": "gk-1", "name": "Greater Kailash 1", "lat": 28.55022, "lng": 77.2353, "radiusM": 600, "blurb": "M Block and N Block markets" },
+  { "id": "gk-2", "name": "Greater Kailash 2", "lat": 28.53343, "lng": 77.24282, "radiusM": 500, "blurb": "A compact market with a late crowd" },
+  { "id": "defence-colony", "name": "Defence Colony", "lat": 28.57344, "lng": 77.23033, "radiusM": 500, "blurb": "Tree-lined market with long lunches" },
+  { "id": "amar-colony", "name": "Amar Colony", "lat": 28.56154, "lng": 77.24315, "radiusM": 500, "blurb": "Student budgets and very good street food" },
+  { "id": "champa-gali", "name": "Champa Gali", "lat": 28.51743, "lng": 77.19977, "radiusM": 500, "blurb": "Fairy lights and coffee roasters near Saket" },
+  { "id": "paharganj", "name": "Paharganj", "lat": 28.6415, "lng": 77.21406, "radiusM": 600, "blurb": "Backpacker breakfasts and chole bhature" },
+  { "id": "kamla-nagar", "name": "Kamla Nagar", "lat": 28.68068, "lng": 77.20395, "radiusM": 650, "blurb": "Delhi University's favourite snack run" },
+  { "id": "ina-dilli-haat", "name": "INA & Dilli Haat", "lat": 28.57319, "lng": 77.20725, "radiusM": 600, "blurb": "Craft bazaar with food from every state" }
+]

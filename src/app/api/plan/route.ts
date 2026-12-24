@@ -50,20 +50,24 @@ async function viewerForCap() {
 
 function toLines(events: AsyncGenerator<PlanEvent>): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
+  let gone = false; // the visitor closed the page, so nobody is reading any more
   return new ReadableStream({
     async pull(controller) {
       const send = (event: PlanEvent) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
       try {
         const next = await events.next();
+        if (gone) return;
         if (next.done) controller.close();
         else send(next.value);
       } catch (error) {
+        if (gone) return;
         console.error(error);
         send({ type: "error", text: "The planner stopped working. Please try again." });
         controller.close();
       }
     },
     async cancel() {
+      gone = true;
       await events.return(undefined);
     },
   });

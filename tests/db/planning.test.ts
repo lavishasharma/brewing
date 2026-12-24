@@ -1,8 +1,11 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { NextRequest } from "next/server";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { POST } from "@/app/api/plan/route";
 import type { Database } from "@/lib/db/index";
 import { LIMITS } from "@/lib/limits";
 import { type Plan, type PlanEvent, planMyDay } from "@/lib/planner/plan";
 import type { PlanRequest } from "@/lib/planner/request";
+import { addDays, todayInCity } from "@/lib/time";
 import { seedIfEmpty } from "../../db/seed/seed";
 import { type Answer, planFrom, reply, type Sent, startFakeClaude } from "../fake-claude";
 import { addUser, freshDatabase } from "./helpers";
@@ -129,6 +132,19 @@ describe("planning a day", () => {
     expect(plan.madeBy).toEqual({ planner: "basic" });
     expect(plan.notice).toBeUndefined();
     expect(claude.sent).toHaveLength(0);
+  });
+
+  it("stops quietly when the visitor leaves half way", async () => {
+    process.env.AI_FEATURES = "off";
+    const complaints = vi.spyOn(console, "error").mockImplementation(() => {});
+    const body = JSON.stringify({ ...festivalDay, date: addDays(todayInCity(), 1) });
+    const response = await POST(new NextRequest("http://localhost/api/plan", { method: "POST", body }));
+    expect(response.status).toBe(200);
+
+    await response.body!.cancel(); // closes the page while the shortlist is still loading
+    await new Promise((done) => setTimeout(done, 500));
+    expect(complaints).not.toHaveBeenCalled();
+    complaints.mockRestore();
   });
 
   it("knows only the neighbourhoods on the list", async () => {

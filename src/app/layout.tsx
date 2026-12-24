@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Instrument_Sans, Texturina } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
-const heading = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-heading" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body" });
+const heading = Texturina({ subsets: ["latin"], axes: ["opsz"], variable: "--font-heading" });
+const body = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-body" });
 
 const description =
   "Journal your café walks, pub crawls and food marathons around New Delhi, and borrow other people's.";
@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f4f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1014" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fbf6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1a18" },
   ],
 };
 
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
-          className="btn btn-signal sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50"
+          className="btn btn-ribbon sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:py-2 focus:pr-7 focus:pl-4"
         >
           Skip to content
         </a>

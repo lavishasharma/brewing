@@ -59,7 +59,7 @@ async function Admin() {
                 </p>
                 <p className="mt-2 break-words whitespace-pre-line">{claim.evidence}</p>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <ActionButton action={decideClaim.bind(null, claim.id, true)} className="btn btn-signal">
+                  <ActionButton action={decideClaim.bind(null, claim.id, true)} className="btn btn-ribbon">
                     Approve
                   </ActionButton>
                   <ActionButton action={decideClaim.bind(null, claim.id, false)}>Reject</ActionButton>

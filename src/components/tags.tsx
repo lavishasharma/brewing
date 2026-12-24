@@ -39,7 +39,7 @@ export function VisibilityTag({ visibility }: { visibility: Visibility }) {
 }
 
 const STATUS = {
-  live: { label: "On now", className: "border-transparent bg-signal text-on-signal" },
+  live: { label: "On now", className: "border-lead bg-gilt text-on-gilt" },
   upcoming: { label: "Coming up", className: "border-soft" },
   ended: { label: "Ended", className: "border-rule text-soft" },
 } as const;

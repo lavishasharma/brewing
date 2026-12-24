@@ -4,7 +4,7 @@ import { LocateFixed } from "lucide-react";
 import type { Map as MapLibre, Marker } from "maplibre-gl";
 import { useEffect, useRef, useState } from "react";
 import type { LatLng } from "@/lib/geo";
-import { loadMapLibre, mapStyle } from "./route-map";
+import { loadMapLibre, MAP_LINE, mapStyle } from "./route-map";
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
 
@@ -31,7 +31,7 @@ export function PinPicker({ start }: { start: LatLng }) {
         attributionControl: { compact: true },
       });
       map.current.addControl(new maplibre.NavigationControl({ showCompass: false }), "top-right");
-      marker.current = new maplibre.Marker({ draggable: true, color: "#ffc800" })
+      marker.current = new maplibre.Marker({ draggable: true, color: MAP_LINE.gilt })
         .setLngLat([lng, lat])
         .addTo(map.current);
       const take = (at: LatLng) => setPin({ lat: round(at.lat), lng: round(at.lng) });
@@ -71,17 +71,17 @@ export function PinPicker({ start }: { start: LatLng }) {
   return (
     <fieldset>
       <legend className="mb-1 text-sm font-semibold">Where is it?</legend>
-      <div ref={container} className="h-72 overflow-hidden rounded-xl border border-rule bg-card" />
+      <div ref={container} className="h-72 overflow-hidden rounded-xl border-[1.5px] border-lead bg-card dark:border-rule" />
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <button type="button" onClick={locate} className="btn btn-line">
           <LocateFixed aria-hidden size={18} />
           Use my location
         </button>
-        <label className="text-sm">
+        <label className="grid text-sm">
           Latitude
           <input className="input mt-1 w-36 tabular-nums" type="number" step="any" name="lat" value={pin.lat} onChange={typed("lat")} required />
         </label>
-        <label className="text-sm">
+        <label className="grid text-sm">
           Longitude
           <input className="input mt-1 w-36 tabular-nums" type="number" step="any" name="lng" value={pin.lng} onChange={typed("lng")} required />
         </label>

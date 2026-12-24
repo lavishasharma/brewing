@@ -17,7 +17,18 @@ export const CATEGORY_COLOR: Record<Category, string> = {
   bar: "var(--bar)",
 };
 
-/** The station marker used everywhere: a circle for a place, a square for a stall. */
+const CATEGORY_GLASS: Record<Category, string> = {
+  cafe: "var(--glass-cafe)",
+  restaurant: "var(--glass-restaurant)",
+  quick_bite: "var(--glass-quick-bite)",
+  dessert: "var(--glass-dessert)",
+  bar: "var(--glass-bar)",
+};
+
+/**
+ * The roundel used everywhere: a circle for a place, a square for a stall.
+ * Eight small panes, cut by lead, run around the icon.
+ */
 export function CategoryMark({
   category,
   kind,
@@ -28,20 +39,31 @@ export function CategoryMark({
   size?: number;
 }) {
   const Icon = CATEGORY_ICON[category];
+  const corner = kind === "place" ? "50%" : "12%";
+  const lead = size > 48 ? 2 : 1.5;
   return (
     <span
       aria-hidden
-      className={`inline-flex shrink-0 items-center justify-center ${
-        kind === "place" ? "rounded-full" : "rounded-[22%]"
-      }`}
+      className="inline-flex shrink-0 items-center justify-center border-lead"
       style={{
         width: size,
         height: size,
-        background: CATEGORY_COLOR[category],
-        color: "var(--on-category)",
+        borderWidth: lead,
+        borderRadius: corner,
+        background: `repeating-conic-gradient(from 3deg, ${CATEGORY_GLASS[category]} 0 39deg, var(--lead) 39deg 45deg)`,
       }}
     >
-      <Icon size={size * 0.52} strokeWidth={2.25} />
+      <span
+        className="inline-flex size-[76%] items-center justify-center border-lead"
+        style={{
+          borderWidth: lead,
+          borderRadius: corner,
+          background: CATEGORY_COLOR[category],
+          color: "var(--on-category)",
+        }}
+      >
+        <Icon size={size * 0.46} strokeWidth={2.4} />
+      </span>
     </span>
   );
 }

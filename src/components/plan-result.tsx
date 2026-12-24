@@ -29,7 +29,7 @@ export function PlanResult({ plan, request }: { plan: Plan; request: PlanRequest
 
       <div className="mt-5">
         <ActionButton
-          className="btn btn-signal"
+          className="btn btn-ribbon"
           action={keepPlan.bind(null, {
             title: plan.title,
             summary: plan.summary,

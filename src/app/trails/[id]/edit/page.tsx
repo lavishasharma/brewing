@@ -149,7 +149,7 @@ export default async function EditTrailPage({ params }: PageProps<"/trails/[id]/
                 </label>
               ))}
             </fieldset>
-            <SubmitButton className="btn btn-signal w-full">Save details</SubmitButton>
+            <SubmitButton className="btn btn-ribbon w-full">Save details</SubmitButton>
             <FormMessage />
           </ActionForm>
           <div className="mt-4 text-center">
@@ -191,7 +191,7 @@ function StopEditor({
       {index < count - 1 && (
         <span
           aria-hidden
-          className="absolute top-5 -bottom-5 left-5 w-2 -translate-x-1/2 bg-signal"
+          className="absolute top-5 -bottom-5 left-5 w-2 -translate-x-1/2 border-x-[1.5px] border-lead bg-gilt"
         />
       )}
       <span

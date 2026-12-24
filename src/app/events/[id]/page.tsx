@@ -84,7 +84,7 @@ export default async function EventPage({ params }: Props) {
           </p>
         </div>
         {!isOver && (
-          <Link href="/trails/new" className="btn btn-signal">
+          <Link href="/trails/new" className="btn btn-ribbon">
             Log a day here
           </Link>
         )}

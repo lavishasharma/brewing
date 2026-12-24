@@ -14,24 +14,24 @@ import { todayInCity } from "@/lib/time";
 export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
     <>
-      <section className="bg-board text-on-board">
-        <div className="mx-auto max-w-6xl px-4 pt-12 pb-10 sm:px-6 sm:pt-16">
+      <section className="cloth hem">
+        <div className="mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-12">
-            <h1 className="text-[clamp(3.1rem,10vw,6.75rem)] leading-[0.88] font-extrabold tracking-[-0.05em]">
+            <h1 className="text-[clamp(3rem,9.5vw,6.25rem)] leading-[0.92] font-bold tracking-[-0.025em]">
               Next stop:
               <br />
-              <span className="text-signal">lunch.</span>
+              lunch.
             </h1>
             <div className="max-w-md lg:pb-2">
-              <p className="text-lg text-board-soft">
+              <p className="text-lg">
                 Journal a café walk, pub crawl or food marathon as one line across Delhi. Then
                 borrow someone else’s.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
-                <Link href="/plan" className="btn btn-signal">
+                <Link href="/plan" className="btn btn-ribbon">
                   Plan my day
                 </Link>
-                <Link href="/trails/new" className="btn btn-board">
+                <Link href="/trails/new" className="btn btn-line">
                   Log a day
                 </Link>
               </div>
@@ -73,7 +73,7 @@ async function LiveEvents() {
   const live = events.filter((e) => e.status === "live");
   if (live.length === 0) return null;
   return (
-    <div className="bg-signal text-on-signal">
+    <div className="cloth cloth-butter mt-8 border-y-[1.5px] border-lead [--weave:1rem] dark:border-rule">
       <ul className="mx-auto max-w-6xl px-4 sm:px-6">
         {live.map((event) => (
           <li key={event.id}>
@@ -173,9 +173,9 @@ async function Feed({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
           ))}
         </TrailGrid>
       ) : (
-        <div className="rounded-xl border border-dashed border-rule px-6 py-12 text-center">
+        <div className="cloth rounded-xl border border-dashed border-soft px-6 py-12 text-center">
           <p className="text-lg font-medium">No trails match yet.</p>
-          <p className="mt-1 text-soft">
+          <p className="mt-1">
             {filtered ? "Clear a filter, or be the first to log one here." : "Be the first to log one."}
           </p>
           <div className="mt-4 flex justify-center gap-3">
@@ -184,7 +184,7 @@ async function Feed({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
                 Clear filters
               </Link>
             )}
-            <Link href="/trails/new" className="btn btn-signal">
+            <Link href="/trails/new" className="btn btn-ribbon">
               Log a day
             </Link>
           </div>
@@ -220,11 +220,7 @@ function Chip({
         href={href}
         scroll={false}
         aria-current={active || undefined}
-        className={`flex min-h-9 items-center rounded-full border px-3.5 text-sm font-medium whitespace-nowrap ${
-          active
-            ? "border-ink bg-ink text-paper"
-            : "border-rule bg-card text-ink hover:border-soft"
-        }`}
+        className="btn btn-pick btn-sm"
       >
         {children}
       </Link>

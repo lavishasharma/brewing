@@ -22,7 +22,7 @@ export type LineStop = LatLng & {
 /** Beyond this most people would rather ride. */
 const WALKABLE_MIN = 35;
 
-/** A day out as a metro line: one station per stop, with the walk in between. */
+/** A day out as one gilt line: a roundel per stop, with the walk in between. */
 export function TrailLine({
   stops,
   heading: Heading = "h3",
@@ -44,7 +44,7 @@ export function TrailLine({
             {next && (
               <span
                 aria-hidden
-                className="absolute top-5 -bottom-5 left-5 w-2 -translate-x-1/2 bg-signal"
+                className="absolute top-5 -bottom-5 left-5 w-2 -translate-x-1/2 border-x-[1.5px] border-lead bg-gilt"
               />
             )}
             <span

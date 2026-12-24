@@ -50,7 +50,7 @@ export async function shareImage({
   facts?: string;
   stops: Stop[];
 }) {
-  const font = await readFile(join(process.cwd(), "assets/fonts/bricolage-grotesque-800.woff"));
+  const font = await readFile(join(process.cwd(), "assets/fonts/texturina-800.ttf"));
   const box = { width: 1200, height: 330, padding: 68, scale: 2.4 };
 
   return new ImageResponse(
@@ -68,14 +68,14 @@ export async function shareImage({
       <svg width={box.width} height={box.height} viewBox={`0 0 ${box.width} ${box.height}`}>
         {drawWindow(stops, box, COLORS)}
       </svg>
-      <div style={{ display: "flex", flexDirection: "column", padding: "0 64px 48px" }}>
+      <div style={{ display: "flex", flexDirection: "column", padding: "0 64px 42px" }}>
         <div
           style={{
             display: "block",
-            fontSize: title.length > 44 ? 58 : 76,
+            fontSize: title.length > 46 ? 56 : title.length > 32 ? 62 : 76,
             lineHeight: 1,
-            letterSpacing: "-0.03em",
-            fontFamily: "Bricolage",
+            letterSpacing: "-0.02em",
+            fontFamily: "Texturina",
             lineClamp: 2,
           }}
         >
@@ -95,10 +95,10 @@ export async function shareImage({
             <span>{byline}</span>
             {facts && <span style={{ color: INK }}>{facts}</span>}
           </div>
-          <span style={{ fontFamily: "Bricolage", fontSize: 44, color: GARNET }}>brewing</span>
+          <span style={{ fontFamily: "Texturina", fontSize: 44, color: GARNET }}>brewing</span>
         </div>
       </div>
     </div>,
-    { ...shareImageSize, fonts: [{ name: "Bricolage", data: font, weight: 800, style: "normal" }] },
+    { ...shareImageSize, fonts: [{ name: "Texturina", data: font, weight: 800, style: "normal" }] },
   );
 }

@@ -141,7 +141,7 @@ With AI on, the site stops at 20 AI plans and 20 menu photos a day in total, and
 - Only 80 of the 910 places have published hours. For the rest the planner assumes typical ones and says so.
 - Walking times are estimates: the straight line plus 30%, at an easy pace.
 - People, festivals, stalls and trails marked "Sample" are made up.
-- Maps by [OpenFreeMap](https://openfreemap.org) and [MapLibre](https://maplibre.org). The heading typeface is Texturina, and the share pictures use Bricolage Grotesque, both under the SIL Open Font License.
+- Maps by [OpenFreeMap](https://openfreemap.org) and [MapLibre](https://maplibre.org). The heading typeface is Texturina, under the SIL Open Font License.
 
 ## Future work
 

@@ -6,10 +6,11 @@ import { EventStatusTag, SampleTag } from "./tags";
 export function EventCard({ event }: { event: Event }) {
   return (
     <li
-      className={`relative flex flex-col gap-2 rounded-xl border bg-card p-5 hover:border-soft ${
-        event.status === "live" ? "border-signal" : "border-rule"
+      className={`relative flex flex-col gap-2 overflow-hidden rounded-xl border-[1.5px] bg-card p-5 pt-9 hover:border-ink ${
+        event.status === "live" ? "border-ink" : "border-rule"
       }`}
     >
+      <Awning isLive={event.status === "live"} />
       <p className="flex flex-wrap items-center gap-2">
         <EventStatusTag status={event.status} />
         {!event.isVerified && <span className="text-xs text-soft">Added by a visitor</span>}
@@ -31,5 +32,17 @@ export function EventCard({ event }: { event: Event }) {
         </span>
       </p>
     </li>
+  );
+}
+
+/** The stall roof over every event. Faded once there is nothing under it to eat yet, or any more. */
+function Awning({ isLive }: { isLive: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`cloth cloth-rose hem absolute inset-x-0 top-0 h-5 [--scallop:0.4375rem] [--weave:0.875rem] ${
+        isLive ? "" : "opacity-50"
+      }`}
+    />
   );
 }

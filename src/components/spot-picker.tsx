@@ -99,7 +99,7 @@ export function SpotPicker({
             onChange={(event) => setText(event.target.value)}
           />
         </label>
-        <button type="button" onClick={locate} className="btn btn-line px-3" title="Search around me">
+        <button type="button" onClick={locate} className="btn btn-line btn-sm" title="Search around me">
           <LocateFixed aria-hidden size={18} />
           <span className="sr-only sm:not-sr-only">Around me</span>
         </button>
@@ -130,7 +130,7 @@ export function SpotPicker({
               </div>
               <button
                 type="button"
-                className="btn btn-line px-3"
+                className="btn btn-line btn-sm"
                 disabled={pending}
                 onClick={() => add(spot.id)}
                 aria-label={`Add ${spot.name}`}

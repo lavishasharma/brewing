@@ -60,7 +60,7 @@ export function FormMessage() {
 
 export function SubmitButton({
   children,
-  className = "btn btn-signal",
+  className = "btn btn-ribbon",
   name,
   value,
 }: {

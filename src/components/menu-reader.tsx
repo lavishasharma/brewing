@@ -57,7 +57,7 @@ export function MenuReader() {
   return (
     <div ref={box}>
       <div className="flex flex-wrap items-center gap-3">
-        <label className={`btn btn-line min-h-10 text-sm ${busy ? "opacity-60" : "cursor-pointer"}`}>
+        <label className={`btn btn-line btn-sm ${busy ? "opacity-60" : "cursor-pointer"}`}>
           {busy ? <Spinner /> : <ScanText aria-hidden size={17} />}
           {busy ? "Reading the photo" : "Read it from a menu or bill"}
           <input

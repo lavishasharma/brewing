@@ -91,7 +91,7 @@ flowchart LR
 | Folder | What is in it |
 | --- | --- |
 | `src/app` | Pages and routes |
-| `src/components` | The interface, including the metro line and the maps |
+| `src/components` | The interface, including the stained glass and the maps |
 | `src/lib/planner` | Shortlist, beam search, prompt, checks |
 | `src/lib/queries`, `src/lib/actions` | Reading and changing data |
 | `db` | Migrations, access rules, places and samples |
@@ -141,7 +141,7 @@ With AI on, the site stops at 20 AI plans and 20 menu photos a day in total, and
 - Only 80 of the 910 places have published hours. For the rest the planner assumes typical ones and says so.
 - Walking times are estimates: the straight line plus 30%, at an easy pace.
 - People, festivals, stalls and trails marked "Sample" are made up.
-- Maps by [OpenFreeMap](https://openfreemap.org) and [MapLibre](https://maplibre.org). The heading typeface is Bricolage Grotesque, under the SIL Open Font License.
+- Maps by [OpenFreeMap](https://openfreemap.org) and [MapLibre](https://maplibre.org). The heading typeface is Texturina, and the share pictures use Bricolage Grotesque, both under the SIL Open Font License.
 
 ## Future work
 

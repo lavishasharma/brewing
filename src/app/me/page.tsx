@@ -43,7 +43,7 @@ async function Me() {
           Nothing here yet. Log a day, save a trail or copy one, and it will be kept with this
           browser. There is no sign-up.
         </p>
-        <Link href="/trails/new" className="btn btn-signal mt-5">
+        <Link href="/trails/new" className="btn btn-ribbon mt-5">
           <Plus aria-hidden size={18} />
           Log a day
         </Link>
@@ -112,7 +112,7 @@ async function Me() {
           <ActionButton
             action={deleteAccount}
             confirm="Yes, delete everything"
-            className="btn px-0 text-bad hover:underline"
+            className="btn pl-0 text-bad hover:underline"
           >
             Delete my account and trails
           </ActionButton>

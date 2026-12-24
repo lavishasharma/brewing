@@ -14,19 +14,19 @@ export function TrailCard({ trail, showVisibility }: { trail: Trail; showVisibil
   ].filter(Boolean);
 
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-xl border border-rule bg-card focus-within:border-soft hover:border-soft">
-      <div className="bg-board">
+    <li className="group relative flex flex-col overflow-hidden rounded-xl border-[1.5px] border-lead bg-card transition-shadow duration-150 hover:shadow-[0_0_0_3px_var(--gilt)] dark:border-rule">
+      <div className="border-b-[1.5px] border-lead">
         {trail.stops.length > 0 ? (
-          <RouteSketch stops={trail.stops} className="h-38 w-full" />
+          <RouteSketch stops={trail.stops} className="block w-full" />
         ) : (
-          <p className="flex h-38 items-center justify-center text-sm text-board-soft">
+          <p className="cloth flex aspect-[32/15] items-center justify-center text-sm">
             No stops yet
           </p>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="text-xl leading-tight font-bold tracking-tight">
-          <Link href={`/trails/${trail.id}`} className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-3 focus-visible:after:outline-signal">
+          <Link href={`/trails/${trail.id}`} className="outline-none after:absolute after:inset-0 after:rounded-xl focus-visible:after:outline-3 focus-visible:after:outline-gilt">
             {trail.title}
           </Link>
         </h3>
@@ -73,7 +73,7 @@ export function TrailGridSkeleton({ count = 6 }: { count?: number }) {
     <div aria-hidden className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: count }, (_, i) => (
         <div key={i} className="overflow-hidden rounded-xl border border-rule bg-card">
-          <div className="h-38 bg-board" />
+          <div className="cloth aspect-[32/15]" />
           <div className="space-y-3 p-4">
             <div className="h-5 w-3/4 rounded bg-rule" />
             <div className="h-4 w-1/2 rounded bg-rule" />

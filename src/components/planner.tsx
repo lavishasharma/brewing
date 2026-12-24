@@ -145,7 +145,7 @@ export function Planner({
               <button
                 key={preset.name}
                 type="button"
-                className="btn btn-line min-h-10 px-3 text-sm"
+                className="btn btn-line btn-sm"
                 onClick={() => change(preset.request)}
               >
                 {preset.name}
@@ -254,7 +254,7 @@ export function Planner({
         </label>
         <button
           type="submit"
-          className="btn btn-signal w-full text-lg"
+          className="btn btn-ribbon w-full text-lg"
           disabled={outcome.phase === "working" || request.wants.length === 0}
         >
           {outcome.phase === "working" && <Spinner />}
@@ -273,7 +273,7 @@ export function Planner({
           <PlanResult plan={outcome.event.plan} request={outcome.request} />
         )}
         {outcome.phase === "done" && outcome.event.type === "no-fit" && (
-          <div className="rounded-xl border border-rule bg-card p-6">
+          <div className="rounded-xl border-[1.5px] border-lead bg-card p-6 dark:border-rule">
             <h2 className="text-2xl font-bold tracking-tight">Nothing fits yet</h2>
             <p className="mt-2">{outcome.event.text}</p>
             {outcome.event.ideas.length > 0 ? (
@@ -313,9 +313,9 @@ export function Planner({
 
 function Waiting({ usesAi }: { usesAi: boolean }) {
   return (
-    <div className="rounded-xl border border-dashed border-rule px-6 py-16 text-center">
-      <p className="text-xl font-bold">Your day shows up here.</p>
-      <p className="mx-auto mt-2 max-w-md text-soft">
+    <div className="cloth cloth-sky rounded-xl border border-dashed border-soft px-6 py-16 text-center">
+      <p className="font-display text-2xl font-bold">Your day shows up here.</p>
+      <p className="mx-auto mt-2 max-w-md">
         {usesAi
           ? "Claude picks from a shortlist of real places. Code then checks every stop, and sends the plan back if one does not work."
           : "The AI planner is switched off on this copy of the site, so the built-in one picks. It is free and has to pass the same checks."}
@@ -326,19 +326,19 @@ function Waiting({ usesAi }: { usesAi: boolean }) {
 
 function Progress({ steps }: { steps: string[] }) {
   return (
-    <ol className="rounded-xl bg-board p-6 text-on-board">
+    <ol className="cloth cloth-sky rounded-xl border-[1.5px] border-lead p-6 dark:border-rule">
       {steps.map((step, i) => {
         const isLast = i === steps.length - 1;
         return (
           <li key={i} className="relative flex items-center gap-4 pb-5 last:pb-0">
             {!isLast && (
-              <span aria-hidden className="absolute top-3 left-2.5 h-full w-1.5 -translate-x-1/2 bg-signal" />
+              <span aria-hidden className="absolute top-3 left-2.5 h-full w-2 -translate-x-1/2 border-x-[1.5px] border-lead bg-gilt" />
             )}
             <span
               aria-hidden
-              className={`relative size-5 shrink-0 rounded-full border-4 border-signal ${isLast ? "animate-pulse bg-board" : "bg-on-board"}`}
+              className={`relative size-5 shrink-0 rounded-full border-2 border-lead ${isLast ? "animate-pulse bg-card" : "bg-gilt"}`}
             />
-            <span className={isLast ? "font-medium" : "text-board-soft"}>{step}</span>
+            <span className={isLast ? "font-semibold" : ""}>{step}</span>
           </li>
         );
       })}

@@ -1,61 +1,100 @@
 @import "tailwindcss";
 
 /*
- * The look borrows from metro signage: near-black boards, one signal-yellow
- * line, white lettering. Circles are places, squares are festival stalls.
+ * The look is a glass palace with a picnic in it. Trails are leaded windows,
+ * tinted by what was eaten on them, and joined by one gilt line. Gingham is
+ * always a cloth: under the hero, along the header, around something empty.
+ * Buttons are ribbon bookmarks. Arches and roses are places, squares and
+ * stars are festival stalls.
  */
 :root {
   color-scheme: light dark;
 
-  --paper: #f2f4f7;
+  --paper: #f8fbf6;
   --card: #ffffff;
-  --ink: #12161c;
-  --soft: #535e6c;
-  --rule: #d5dbe3;
+  --ink: #1b3833;
+  --soft: #49625c;
+  --rule: #cbdad0;
 
-  --signal: #ffc800;
-  --on-signal: #12161c;
+  /* Lead holds the glass, gilt is the trail, garnet is the ribbon to pull. */
+  --lead: #1b3833;
+  --gilt: #e6ae35;
+  --on-gilt: #1b3833;
+  --garnet: #8c2946;
+  --garnet-edge: #6b1c34;
+  --garnet-stitch: #e9b3bd;
+  --on-garnet: #ffffff;
 
-  --board: #12161c;
-  --board-raised: #1e242d;
-  --on-board: #f4f6f8;
-  --board-soft: #a9b4c2;
-  --board-rule: #343d4a;
+  --cloth: #fcfefb;
+  --check-leaf: rgb(134 189 153 / 0.24);
+  --check-rose: rgb(222 134 152 / 0.34);
+  --check-butter: rgb(236 190 78 / 0.26);
+  --check-sky: rgb(134 160 219 / 0.2);
 
-  --cafe: #0b7285;
-  --restaurant: #c92a2a;
-  --quick-bite: #b8500a;
-  --dessert: #ad2473;
-  --bar: #5f3dc4;
+  --cafe: #136b67;
+  --restaurant: #ab2f37;
+  --quick-bite: #a3530c;
+  --dessert: #9c3573;
+  --bar: #474da8;
   --on-category: #ffffff;
 
-  --good: #1b7340;
-  --warn: #8a5000;
-  --bad: #b92530;
+  --glass-cafe: #9fd6cf;
+  --glass-restaurant: #f0a7a0;
+  --glass-quick-bite: #f8cb84;
+  --glass-dessert: #ebb1d0;
+  --glass-bar: #b3baf0;
+  --glass-clear: #f1f7ee;
+  --glass-leaf: #cbe5c9;
+  --glass-butter: #f9e8a9;
+  --glass-sky: #cfe0f5;
+  --glass-milk: #fffef8;
+
+  --good: #1b6b45;
+  --warn: #875000;
+  --bad: #ae2733;
 }
 
+/* The same windows after sunset, lit from inside. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0d1014;
-    --card: #161a20;
-    --ink: #eef1f5;
-    --soft: #9da8b7;
-    --rule: #2a313b;
+    --paper: #0d1a18;
+    --card: #152623;
+    --ink: #eaf4ec;
+    --soft: #a5bcb3;
+    --rule: #2c443e;
 
-    --board: #1a1f27;
-    --board-raised: #252c36;
-    --board-rule: #3a4452;
+    --lead: #050f0d;
+    --garnet: #a93758;
+    --garnet-edge: #cf6883;
+    --garnet-stitch: #eeb9c4;
 
-    --cafe: #3bb3c9;
-    --restaurant: #ff7070;
-    --quick-bite: #f59244;
-    --dessert: #ea74b6;
-    --bar: #a48df5;
-    --on-category: #12161c;
+    --cloth: #10211e;
+    --check-leaf: rgb(108 176 150 / 0.09);
+    --check-rose: rgb(214 116 140 / 0.24);
+    --check-butter: rgb(222 172 62 / 0.12);
+    --check-sky: rgb(128 156 226 / 0.11);
 
-    --good: #5fcb8b;
-    --warn: #f0b255;
-    --bad: #ff8089;
+    --cafe: #64ccc1;
+    --restaurant: #f58a83;
+    --quick-bite: #f0a95c;
+    --dessert: #e994c3;
+    --bar: #a9adf7;
+    --on-category: #0d1a18;
+
+    --glass-cafe: #35867f;
+    --glass-restaurant: #b4524f;
+    --glass-quick-bite: #c1883a;
+    --glass-dessert: #a1548a;
+    --glass-bar: #5e63b5;
+    --glass-clear: #2f4f48;
+    --glass-leaf: #3d6b56;
+    --glass-butter: #a98f45;
+    --glass-sky: #426287;
+    --glass-milk: #efe9d2;
+
+    --good: #6bcf98;
+    --warn: #efb65f;
+    --bad: #ff8d90;
   }
 }
 
@@ -65,19 +104,28 @@
   --color-ink: var(--ink);
   --color-soft: var(--soft);
   --color-rule: var(--rule);
-  --color-signal: var(--signal);
-  --color-on-signal: var(--on-signal);
-  --color-board: var(--board);
-  --color-board-raised: var(--board-raised);
-  --color-on-board: var(--on-board);
-  --color-board-soft: var(--board-soft);
-  --color-board-rule: var(--board-rule);
+  --color-lead: var(--lead);
+  --color-gilt: var(--gilt);
+  --color-on-gilt: var(--on-gilt);
+  --color-garnet: var(--garnet);
   --color-good: var(--good);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
 
+  /* Cut glass has corners. */
+  --radius-md: 0.1875rem;
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.375rem;
+
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+}
+
+/* Registered, so a bookmark can slide instead of jump. */
+@property --pull {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
 }
 
 @layer base {
@@ -100,7 +148,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--signal);
+    outline: 3px solid var(--gilt);
     outline-offset: 2px;
     box-shadow: 0 0 0 2px var(--ink);
   }
@@ -111,77 +159,157 @@
   }
 }
 
+/*
+ * Buttons are ribbon bookmarks: a straight end, a stitched edge and a swallow
+ * tail. The shape is drawn by two layers behind the text, so the focus ring
+ * around the button itself is never cut off. Pointing at one pulls it out.
+ */
+@layer components {
+  .btn {
+    --tail: 0.6rem;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.6rem 0.5rem 1.1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: --pull 160ms ease-out;
+  }
+  .btn-sm {
+    --tail: 0.5rem;
+    min-height: 2.5rem;
+    gap: 0.375rem;
+    padding: 0.375rem 1.25rem 0.375rem 0.8rem;
+    font-size: 0.875rem;
+  }
+
+  .btn-ribbon,
+  .btn-line,
+  .btn-pick {
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 0.25rem 0 0 0.25rem;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        calc(100% - var(--tail)) 50%,
+        100% 100%,
+        0 100%
+      );
+    }
+    &::before {
+      inset: 0 calc(-1 * var(--pull)) 0 0;
+      background: var(--edge);
+    }
+    &::after {
+      --thread: repeating-linear-gradient(90deg, var(--stitch) 0 4px, transparent 4px 7px);
+      inset: 1.5px calc(2.4px - var(--pull)) 1.5px 1.5px;
+      background:
+        var(--thread) 5px 3px / 100% 1px no-repeat,
+        var(--thread) 5px calc(100% - 3px) / 100% 1px no-repeat,
+        var(--ribbon);
+    }
+    &:hover:not(:disabled) {
+      --pull: 5px;
+    }
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+
+  .btn-ribbon {
+    --ribbon: var(--garnet);
+    --edge: var(--garnet-edge);
+    --stitch: var(--garnet-stitch);
+    color: var(--on-garnet);
+  }
+  .btn-line,
+  .btn-pick {
+    --ribbon: var(--card);
+    --edge: var(--ink);
+    --stitch: var(--rule);
+    color: var(--ink);
+  }
+  /* One of several: the chosen bookmark is the filled one. */
+  .btn-pick:is([aria-current], :has(:checked)) {
+    --ribbon: var(--ink);
+    --stitch: var(--soft);
+    color: var(--paper);
+  }
+}
+
 @utility input {
   width: 100%;
   min-height: 2.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.5rem;
+  border: 1px solid var(--soft);
+  border-radius: var(--radius-lg);
   background: var(--card);
   padding: 0.5rem 0.75rem;
   color: var(--ink);
   &::placeholder {
     color: var(--soft);
-    opacity: 0.8;
+    opacity: 0.9;
   }
   &:disabled {
     opacity: 0.6;
   }
 }
 
-@utility btn {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.5rem;
-  border: 1px solid transparent;
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition:
-    background-color 120ms,
-    border-color 120ms;
-  &:disabled {
-    opacity: 0.6;
-  }
+/* Gingham: two sets of stripes, darker where they cross. */
+@utility cloth {
+  --weave: 2.25rem;
+  background-color: var(--cloth);
+  background-image:
+    linear-gradient(90deg, var(--check, var(--check-leaf)) 50%, transparent 50%),
+    linear-gradient(var(--check, var(--check-leaf)) 50%, transparent 50%);
+  background-size: var(--weave) var(--weave);
+}
+@utility cloth-rose {
+  --check: var(--check-rose);
+}
+@utility cloth-butter {
+  --check: var(--check-butter);
+}
+@utility cloth-sky {
+  --check: var(--check-sky);
 }
 
-@utility btn-signal {
-  background: var(--signal);
-  color: var(--on-signal);
-  &:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--signal) 86%, white);
-  }
+/* A scalloped edge, one scallop to every check. */
+@utility hem {
+  --scallop: 1.125rem;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--scallop)) no-repeat,
+    radial-gradient(
+        circle at 50% calc(100% - var(--scallop)),
+        #000 calc(var(--scallop) - 0.5px),
+        transparent var(--scallop)
+      )
+      0 100% / calc(2 * var(--scallop)) 100% repeat-x;
 }
 
-@utility btn-line {
-  border-color: var(--rule);
-  background: var(--card);
-  color: var(--ink);
-  &:hover:not(:disabled) {
-    border-color: var(--soft);
-  }
+/* The mark that shows which page is open. */
+@utility bookmark {
+  background: var(--garnet);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.375rem), 0 100%);
 }
 
-@utility btn-board {
-  border-color: var(--board-soft);
-  color: var(--on-board);
-  &:hover:not(:disabled) {
-    background: var(--board-raised);
-  }
-}
-
-/* The hero's line draws itself once, station by station. */
+/* The hero's line draws itself once, window by window. */
 @keyframes draw-line {
   from {
     transform: scale(var(--from-x, 1), var(--from-y, 1));
   }
 }
-@keyframes arrive {
+@keyframes light-up {
   from {
     opacity: 0;
-    transform: scale(0.4);
+    filter: brightness(0.4) saturate(0.4);
   }
 }
 

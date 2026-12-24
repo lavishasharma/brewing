@@ -73,7 +73,7 @@ export default async function SpotPage({ params }: Props) {
           <h1 className="text-4xl leading-none font-extrabold tracking-tight sm:text-5xl">
             {spot.name}
           </h1>
-          <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-soft">
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-soft">
             <span>
               {[CATEGORY_INFO[spot.category].label, spot.cuisine.join(", "), spot.areaName]
                 .filter(Boolean)

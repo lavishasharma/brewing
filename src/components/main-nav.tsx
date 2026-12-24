@@ -25,8 +25,8 @@ export function MainNavLinks({ pathname = "" }: { pathname?: string }) {
         key={href}
         href={href}
         aria-current={active ? "page" : undefined}
-        className={`border-b-[3px] px-2 pt-3 pb-2.5 font-medium transition-colors ${
-          active ? "border-signal text-ink" : "border-transparent text-soft hover:text-ink"
+        className={`relative flex items-center px-2 py-3 font-medium transition-colors after:absolute after:top-full after:left-1/2 after:h-7 after:w-4 after:origin-top after:-translate-x-1/2 after:bookmark after:transition-transform ${
+          active ? "text-ink" : "text-soft after:scale-y-0 hover:text-ink"
         }`}
       >
         {label}

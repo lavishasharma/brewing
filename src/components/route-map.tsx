@@ -26,7 +26,10 @@ export async function loadMapLibre() {
 export const mapStyle = (dark: boolean) =>
   `https://tiles.openfreemap.org/styles/${dark ? "dark" : "positron"}`;
 
-/** Points on a map, joined by the yellow line when `route` is set. */
+/** The map draws on a canvas, which cannot read the variables in globals.css. */
+export const MAP_LINE = { lead: "#1b3833", gilt: "#e6ae35" };
+
+/** Points on a map, joined by the gilt line when `route` is set. */
 export function RouteMap({
   points,
   route = false,
@@ -79,8 +82,8 @@ export function RouteMap({
             },
           });
           const layout = { "line-join": "round", "line-cap": "round" } as const;
-          map?.addLayer({ id: "route-edge", type: "line", source: "route", layout, paint: { "line-color": "#12161c", "line-width": 8 } });
-          map?.addLayer({ id: "route", type: "line", source: "route", layout, paint: { "line-color": "#ffc800", "line-width": 5 } });
+          map?.addLayer({ id: "route-edge", type: "line", source: "route", layout, paint: { "line-color": MAP_LINE.lead, "line-width": 8 } });
+          map?.addLayer({ id: "route", type: "line", source: "route", layout, paint: { "line-color": MAP_LINE.gilt, "line-width": 5 } });
         });
       }
 
@@ -91,7 +94,7 @@ export function RouteMap({
         element.title = p.label;
         element.setAttribute("aria-label", p.label);
         element.className =
-          "flex items-center justify-center border-2 border-card text-xs font-bold tabular-nums shadow";
+          "flex items-center justify-center border-2 border-lead text-xs font-bold tabular-nums";
         element.style.cssText = `width:${p.text ? 28 : 18}px;height:${p.text ? 28 : 18}px;border-radius:${
           p.kind === "place" ? "50%" : "22%"
         };background:${CATEGORY_COLOR[p.category]};color:var(--on-category)`;
@@ -117,7 +120,7 @@ export function RouteMap({
   return (
     <section
       aria-label={title}
-      className={`relative overflow-hidden rounded-xl border border-rule bg-card ${className}`}
+      className={`relative overflow-hidden rounded-xl border-[1.5px] border-lead bg-card dark:border-rule ${className}`}
     >
       {failed ? (
         <p className="flex h-full items-center justify-center p-6 text-center text-soft">

@@ -74,12 +74,12 @@ export default async function TrailPage({ params }: Props) {
         )}
         <div className="mt-6 flex flex-wrap items-center gap-2">
           {trail.isMine ? (
-            <Link href={`/trails/${trail.id}/edit`} className="btn btn-signal">
+            <Link href={`/trails/${trail.id}/edit`} className="btn btn-ribbon">
               <Pencil aria-hidden size={18} />
               Edit
             </Link>
           ) : (
-            <ActionButton action={copyTrail.bind(null, trail.id)} className="btn btn-signal">
+            <ActionButton action={copyTrail.bind(null, trail.id)} className="btn btn-ribbon">
               <GitFork aria-hidden size={18} />
               Copy this trail
             </ActionButton>
@@ -93,7 +93,7 @@ export default async function TrailPage({ params }: Props) {
       </header>
 
       {trail.stops.length === 0 ? (
-        <p className="mt-10 rounded-xl border border-dashed border-rule px-6 py-10 text-center text-soft">
+        <p className="mt-10 cloth rounded-xl border border-dashed border-soft px-6 py-10 text-center">
           No stops yet.
           {trail.isMine && " Edit the trail to add the first one."}
         </p>
@@ -159,7 +159,7 @@ function Journal({ stop }: { stop: TrailStop }) {
           {facts.join(" · ")}
           {stop.rating && (
             <span className="inline-flex items-center gap-1 tabular-nums">
-              <Star aria-hidden size={15} fill="var(--signal)" className="text-signal" />
+              <Star aria-hidden size={15} fill="var(--gilt)" className="text-warn" />
               {stop.rating}/5
             </span>
           )}

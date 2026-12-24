@@ -10,7 +10,7 @@ export default function NotFound() {
       <p className="mt-4 text-lg text-soft">
         The page does not exist, or it is a private trail you cannot see.
       </p>
-      <Link href="/" className="btn btn-signal mt-6">
+      <Link href="/" className="btn btn-ribbon mt-6">
         Back to all trails
       </Link>
     </div>

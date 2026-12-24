@@ -1,5 +1,6 @@
 import { Check, TriangleAlert } from "lucide-react";
 import { keepPlan } from "@/lib/actions/trails";
+import { googleMapsUrl } from "@/lib/google-maps";
 import type { Plan } from "@/lib/planner/plan";
 import type { PlanRequest } from "@/lib/planner/request";
 import { describeSpot, rupees } from "@/lib/spot-text";
@@ -83,6 +84,7 @@ export function PlanResult({ plan, request }: { plan: Plan; request: PlanRequest
             lng: stop.spot.lng,
             time: stop.arrive,
             detail: describeSpot(stop.spot),
+            mapsUrl: googleMapsUrl(stop.spot),
             body: (
               <>
                 <p className="mt-2 max-w-prose">{stop.reason}</p>

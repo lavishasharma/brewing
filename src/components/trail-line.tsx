@@ -15,6 +15,7 @@ export type LineStop = LatLng & {
   time: string | null;
   /** One line under the name. */
   detail: string;
+  mapsUrl: string | null;
   tag?: React.ReactNode;
   body?: React.ReactNode;
 };
@@ -64,7 +65,22 @@ export function TrailLine({
                 </Heading>
                 {stop.tag}
               </div>
-              <p className="text-sm text-soft">{stop.detail}</p>
+              <p className="text-sm text-soft">
+                {stop.detail}
+                {stop.mapsUrl && (
+                  <>
+                    {"\u00a0· "}
+                    <a
+                      href={stop.mapsUrl}
+                      rel="noreferrer"
+                      className="whitespace-nowrap underline underline-offset-4 hover:text-ink"
+                    >
+                      <span className="sr-only">{stop.name} in </span>
+                      Google Maps
+                    </a>
+                  </>
+                )}
+              </p>
               {stop.body}
               {next && <Leg from={stop} to={next} />}
             </div>

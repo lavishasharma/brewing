@@ -1,4 +1,4 @@
-import { BadgeCheck, Clock, ExternalLink, Leaf, MapPin, Plus, Wallet } from "lucide-react";
+import { BadgeCheck, Clock, ExternalLink, Leaf, MapPin, Navigation, Plus, Wallet } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -12,6 +12,7 @@ import { TrailCard, TrailGrid } from "@/components/trail-card";
 import { claimSpot, publishOfficial } from "@/lib/actions/spots";
 import { CATEGORY_INFO } from "@/lib/categories";
 import { walkingMinutes } from "@/lib/geo";
+import { googleMapsUrl } from "@/lib/google-maps";
 import { isUuid } from "@/lib/ids";
 import { DAY_NAMES, DAYS, readHours } from "@/lib/official-hours";
 import { openNow } from "@/lib/open-now";
@@ -64,6 +65,7 @@ export default async function SpotPage({ params }: Props) {
   if (!data) notFound();
   const { today, spot, trails, appearances, claim, nearby } = data;
   const open = openNow(spot);
+  const mapsUrl = googleMapsUrl(spot);
 
   return (
     <article className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
@@ -126,6 +128,13 @@ export default async function SpotPage({ params }: Props) {
                 </Fact>
               )}
               {spot.address && <Fact icon={MapPin}>{spot.address}</Fact>}
+              {mapsUrl && (
+                <Fact icon={Navigation}>
+                  <a className="underline underline-offset-4" href={mapsUrl} rel="noreferrer">
+                    Open in Google Maps
+                  </a>
+                </Fact>
+              )}
               {spot.veg && <Fact icon={Leaf}>{VEG[spot.veg]}</Fact>}
               {spot.averageSpend !== null && (
                 <Fact icon={Wallet}>

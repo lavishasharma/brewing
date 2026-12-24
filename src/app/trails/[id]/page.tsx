@@ -9,6 +9,7 @@ import { SampleTag, VisibilityTag } from "@/components/tags";
 import { TrailLine } from "@/components/trail-line";
 import { copyTrail, toggleSave } from "@/lib/actions/trails";
 import { formatDistance, routeMeters } from "@/lib/geo";
+import { googleMapsUrl } from "@/lib/google-maps";
 import { isUuid } from "@/lib/ids";
 import { getTrail, type TrailStop } from "@/lib/queries/trails";
 import { readAsViewer, readPublic } from "@/lib/read";
@@ -127,6 +128,7 @@ export default async function TrailPage({ params }: Props) {
               lng: stop.spot.lng,
               time: stop.atTime,
               detail: describeSpot(stop.spot),
+              mapsUrl: googleMapsUrl(stop.spot),
               tag: <StallNotice stop={stop} today={today} />,
               body: <Journal stop={stop} />,
             }))}

@@ -1,8 +1,14 @@
 -- Tables, indexes and counters.
 -- Runs unchanged on Supabase (production) and PGlite (local development, tests).
 
-create extension if not exists postgis;
-create extension if not exists pg_trgm;
+-- Supabase has a schema for extensions, which its public web API does not serve.
+do $$
+declare
+  home text := coalesce(to_regnamespace('extensions')::text, 'public');
+begin
+  execute format('create extension if not exists postgis with schema %s', home);
+  execute format('create extension if not exists pg_trgm with schema %s', home);
+end $$;
 
 create table users (
   id uuid primary key default gen_random_uuid(),

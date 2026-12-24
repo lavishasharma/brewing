@@ -1,29 +1,17 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { asUser, type Database, openPglite, sslFor } from "@/lib/db/index";
+import { asUser, type Database, databaseUrl, openPglite, sslFor, withoutTag } from "@/lib/db/index";
 import { migrate } from "@/lib/db/migrate";
 import { nearbySpots, searchSpots } from "@/lib/queries/spots";
 import { createTrail, getTrail } from "@/lib/queries/trails";
 import { seedIfEmpty } from "../../db/seed/seed";
-import { addUser } from "./helpers";
+import { addUser, likeSupabase } from "./helpers";
 
-/**
- * Supabase differs from a database on your own machine in two ways: the account
- * is not a superuser, and extensions can live outside the public schema.
- */
 describe("a server laid out like Supabase", () => {
   let db: Database;
 
   beforeAll(async () => {
     db = await openPglite();
-    await db.script(`
-      create role host nologin createrole createdb bypassrls;
-      do $$ begin execute format('alter database %I owner to host', current_database()); end $$;
-      create schema extensions authorization host;
-      create extension postgis with schema extensions;
-      create extension pg_trgm with schema extensions;
-      set search_path = "$user", public, extensions;
-      set session authorization host;
-    `);
+    await db.script(likeSupabase);
     await migrate(db);
     await seedIfEmpty(db, "2026-12-23");
   });
@@ -46,12 +34,55 @@ describe("a server laid out like Supabase", () => {
     expect(named[0].name).toBe("Saravana Bhavan");
   });
 
+  it("shows Supabase's own web API nothing", async () => {
+    const asWebApi = <T>(sql: string) =>
+      db.transaction(async (q) => {
+        await q("set local role anon");
+        return q<T>(sql);
+      });
+    const tables = await db.query<{ name: string }>(
+      "select tablename as name from pg_tables where schemaname = 'public'",
+    );
+    expect(tables.length).toBeGreaterThan(10);
+    for (const { name } of tables) {
+      expect(await asWebApi(`select 1 from ${name} limit 1`), name).toEqual([]);
+    }
+    await expect(
+      asWebApi("insert into users (handle, display_name, role) values ('intruder', 'Intruder', 'admin')"),
+    ).rejects.toThrow("row-level security");
+    await expect(asWebApi("select decide_claim(gen_random_uuid(), true)")).rejects.toThrow("Only an admin");
+  });
+
   it("still hides a private trail from everyone else", async () => {
     const asha = await addUser(db, "asha");
     const bilal = await addUser(db, "bilal");
     const id = await asUser(asha, (q) => createTrail(q, asha, { title: "Just for me" }), db);
     expect(await asUser(asha, (q) => getTrail(q, id, asha), db)).toMatchObject({ title: "Just for me" });
     expect(await asUser(bilal, (q) => getTrail(q, id, bilal), db)).toBeNull();
+  });
+});
+
+describe("the database address", () => {
+  const POSTGRES_URL = "postgres://u:p@pooler.example.com:6543/postgres";
+
+  it("comes from Vercel's integration only when running on Vercel", () => {
+    expect(databaseUrl({ POSTGRES_URL, VERCEL_ENV: "production" })).toBe(POSTGRES_URL);
+    // A pulled .env.local must not point local work at the live database.
+    expect(databaseUrl({ POSTGRES_URL })).toBeUndefined();
+    expect(databaseUrl({ POSTGRES_URL, VERCEL_ENV: "development" })).toBeUndefined();
+  });
+
+  it("prefers DATABASE_URL, and says so when a deployment has neither", () => {
+    expect(databaseUrl({ DATABASE_URL: "postgres://mine", POSTGRES_URL, VERCEL_ENV: "production" })).toBe("postgres://mine");
+    expect(databaseUrl({ DATABASE_URL: "" })).toBeUndefined();
+    expect(() => databaseUrl({ VERCEL_ENV: "production" })).toThrow("There is no database");
+  });
+
+  it("loses the tag that Postgres would reject", () => {
+    expect(withoutTag(`${POSTGRES_URL}?sslmode=require&supa=base-pooler.x`)).toBe(`${POSTGRES_URL}?sslmode=require`);
+    expect(withoutTag(`${POSTGRES_URL}?supa=base-pooler.x&sslmode=require`)).toBe(`${POSTGRES_URL}?sslmode=require`);
+    expect(withoutTag(`${POSTGRES_URL}?supa=base-pooler.x`)).toBe(POSTGRES_URL);
+    expect(withoutTag(POSTGRES_URL)).toBe(POSTGRES_URL);
   });
 });
 

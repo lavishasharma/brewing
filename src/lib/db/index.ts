@@ -1,8 +1,8 @@
 /**
  * One small interface over two databases:
  *
- *  - DATABASE_URL set   -> a real Postgres server (Supabase in production)
- *  - DATABASE_URL unset -> PGlite, Postgres compiled to WebAssembly, stored in .data/
+ *  - with an address    -> a real Postgres server (Supabase in production)
+ *  - without an address -> PGlite, Postgres compiled to WebAssembly, stored in .data/
  *
  * Both run the same SQL files, so local development needs no Docker and no accounts.
  */
@@ -47,6 +47,22 @@ export async function openPglite(dataDir?: string): Promise<Database> {
   };
 }
 
+/**
+ * The address of the Postgres server, if there is one. Vercel's Supabase
+ * integration calls it POSTGRES_URL. That name only counts on Vercel, so a copy in
+ * .env.local cannot point work on your own machine at the live database.
+ */
+export function databaseUrl(env: Record<string, string | undefined> = process.env) {
+  if (env.DATABASE_URL) return env.DATABASE_URL;
+  if (env.VERCEL_ENV !== "production" && env.VERCEL_ENV !== "preview") return undefined;
+  if (env.POSTGRES_URL) return env.POSTGRES_URL;
+  throw new Error("There is no database. Connect one to this Vercel project, then deploy again.");
+}
+
+/** The integration tags its address with supa=..., which Postgres rejects as an unknown setting. */
+export const withoutTag = (url: string) =>
+  url.replace(/([?&])supa=[^&]*&?/, "$1").replace(/[?&]$/, "");
+
 /** Encrypts unless the server is on this machine. An sslmode in the address decides for itself. */
 export const sslFor = (url: string) =>
   /[?&]sslmode=/.test(url) || /(\/\/|@)(localhost|127\.0\.0\.1|\[::1\])([:/?]|$)/.test(url)
@@ -55,10 +71,16 @@ export const sslFor = (url: string) =>
 
 export async function openPostgres(url: string): Promise<Database> {
   const { default: postgres } = await import("postgres");
-  const sql = postgres(url, {
+  const sql = postgres(withoutTag(url), {
     max: 5,
     ssl: sslFor(url),
-    prepare: false, // Supabase's transaction pooler does not keep prepared statements
+    // Supabase's pooler lends out a server per transaction. It keeps no prepared
+    // statements, and can hang when queries are sent before the last answer is back.
+    prepare: false,
+    max_pipeline: 1,
+    // Functions sleep between visits, which can leave dead connections behind.
+    idle_timeout: 20,
+    query_timeout: 30,
     onnotice: () => {},
   });
   type Param = NonNullable<Parameters<typeof sql.unsafe>[1]>;
@@ -86,12 +108,13 @@ export async function openPostgres(url: string): Promise<Database> {
 // be opened once per process, so the connection lives on globalThis.
 const shared = globalThis as typeof globalThis & { __brewingDb?: Promise<Database> };
 
+async function open(): Promise<Database> {
+  const url = databaseUrl();
+  return url ? openPostgres(url) : openPglite(process.env.PGLITE_DIR || ".data/pglite");
+}
+
 export function getDb(): Promise<Database> {
-  shared.__brewingDb ??= (
-    process.env.DATABASE_URL
-      ? openPostgres(process.env.DATABASE_URL)
-      : openPglite(process.env.PGLITE_DIR || ".data/pglite")
-  ).catch((err: unknown) => {
+  shared.__brewingDb ??= open().catch((err: unknown) => {
     shared.__brewingDb = undefined; // allow a retry on the next request
     throw err;
   });

@@ -1,0 +1,10 @@
+# Vercel's command-line tool does not read .gitignore. Without this list it would
+# also upload the local database.
+.claude
+.data
+.env*
+next-env.d.ts
+playwright-report
+test-results
+*.pem
+*.tsbuildinfo

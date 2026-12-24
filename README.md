@@ -2,6 +2,8 @@
 
 Journal a café walk, a pub crawl or a food marathon as one line across New Delhi. Share it, borrow someone else's, or have a day planned for you.
 
+**Try it: [brewing-delhi.vercel.app](https://brewing-delhi.vercel.app)**
+
 ![A planned day: six stops around Connaught Place with a map, times, and the checks it passed](docs/images/plan.png)
 
 ## What you can do
@@ -114,12 +116,22 @@ A stand-in for the Claude API answers during tests, so they need no key and cost
 
 ## Put it online
 
-The free tiers of Supabase and Vercel are enough.
+The live site runs on the free plans of Vercel and Supabase. To put up a copy of your own, use the [Vercel CLI](https://vercel.com/docs/cli):
 
-1. **Database.** Create a Supabase project in Mumbai. The app connects to Postgres directly, so switch the Data API off in the project settings.
-2. **Data.** Put the *transaction pooler* connection string into `.env.local` as `DATABASE_URL`, run `npm run db:setup`, and take it out again to go back to your local database.
-3. **Site.** Import the repository in Vercel and set `DATABASE_URL` and `SESSION_SECRET`. The other settings are described in [.env.example](.env.example).
-4. **Upkeep.** Add `DATABASE_URL` as a repository secret. [A small workflow](.github/workflows/keep-demo-fresh.yml) then keeps the sample festivals current.
+```bash
+vercel login
+vercel project create my-brewing
+vercel link --yes --project my-brewing
+vercel integration accept-terms supabase
+vercel integration add supabase --billing-plan free --meta region=bom1 --environment production --no-env-pull
+vercel env add SESSION_SECRET --environment production   # at least 32 random characters
+vercel env add CRON_SECRET --environment production      # at least 16
+vercel deploy --prod
+```
+
+`bom1` is Mumbai, where the site itself runs too. Every deployment first brings the database up to date, and the first one adds the places and sample trails. The optional settings are described in [.env.example](.env.example).
+
+Once a day Vercel calls [`/api/upkeep`](src/app/api/upkeep/route.ts). It keeps a sample festival running, and it stops Supabase from pausing the free database after a week without visitors.
 
 With AI on, the site stops at 20 AI plans and 20 menu photos a day in total, and 5 of each per person. Set a monthly limit in the Claude Console as well. `/admin` shows calls, tokens and cost.
 

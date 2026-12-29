@@ -27,7 +27,8 @@ const CATEGORY_GLASS: Record<Category, string> = {
 
 /**
  * The roundel used everywhere: a circle for a place, a square for a stall.
- * Eight small panes, cut by lead, run around the icon.
+ * Eight small panes, cut by lead, run around the icon, and spin when a light
+ * reaches it on a trail.
  */
 export function CategoryMark({
   category,
@@ -50,7 +51,7 @@ export function CategoryMark({
         height: size,
         borderWidth: lead,
         borderRadius: corner,
-        background: `repeating-conic-gradient(from 3deg, ${CATEGORY_GLASS[category]} 0 39deg, var(--lead) 39deg 45deg)`,
+        background: `repeating-conic-gradient(from calc(3deg + var(--turn)), ${CATEGORY_GLASS[category]} 0 39deg, var(--lead) 39deg 45deg)`,
       }}
     >
       <span

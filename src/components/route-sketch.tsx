@@ -103,16 +103,27 @@ export function drawWindow(
       <polyline points={line} fill="none" stroke={colors.gilt} strokeWidth={5 * scale} strokeLinecap="round" />
       {points.map((p, i) => {
         const solid = colors.solid[p.category];
+        // On a trail card, pointing at it sends a light along the stops.
+        const light = {
+          className: "group-focus-within:light-stop group-hover:light-stop",
+          style: { "--step": i } as React.CSSProperties,
+        };
+        const wheel = {
+          className: "group-focus-within:light-wheel group-hover:light-wheel",
+          style: { transformOrigin: `${p.x}px ${p.y}px` },
+        };
         return p.kind === "place" ? (
-          <g key={i}>
+          <g key={i} {...light}>
             <circle cx={p.x} cy={p.y} r={10 * scale} fill={colors.milk} {...lead} />
-            <path d={petals(p, 2.5 * scale, 9 * scale, 8, 0.9)} fill={solid} />
+            <path d={petals(p, 2.5 * scale, 9 * scale, 8, 0.9)} fill={solid} {...wheel} />
             <circle cx={p.x} cy={p.y} r={2.6 * scale} fill={colors.gilt} />
           </g>
         ) : (
-          <g key={i}>
-            <path d={star(p, 11.5 * scale)} fill={colors.milk} {...lead} />
-            <path d={star(p, 8 * scale)} fill={solid} />
+          <g key={i} {...light}>
+            <g {...wheel}>
+              <path d={star(p, 11.5 * scale)} fill={colors.milk} {...lead} />
+              <path d={star(p, 8 * scale)} fill={solid} />
+            </g>
             <circle cx={p.x} cy={p.y} r={2.6 * scale} fill={colors.gilt} />
           </g>
         );

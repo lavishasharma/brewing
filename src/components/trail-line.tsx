@@ -23,7 +23,7 @@ export type LineStop = LatLng & {
 /** Beyond this most people would rather ride. */
 const WALKABLE_MIN = 35;
 
-/** A day out as one gilt line: a roundel per stop, with the walk in between. */
+/** A day out as one gilt line: a roundel per stop, with the walk in between. Goes inside TrailLights. */
 export function TrailLine({
   stops,
   heading: Heading = "h3",
@@ -40,18 +40,27 @@ export function TrailLine({
           <li
             key={stop.key}
             id={`stop-${i + 1}`}
+            style={{ "--step": i } as React.CSSProperties}
             className="relative grid scroll-mt-6 grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4"
           >
             {next && (
               <span
                 aria-hidden
-                className="absolute top-5 -bottom-5 left-5 w-2 -translate-x-1/2 border-x-[1.5px] border-lead bg-gilt"
-              />
+                data-light
+                className="absolute top-5 -bottom-5 left-0 flex w-10 justify-center"
+              >
+                <span className="w-2 border-x-[1.5px] border-lead bg-rule">
+                  <span className="light-leg block size-full origin-top bg-gilt [--from-y:0]" />
+                </span>
+              </span>
             )}
             <span
+              data-light
               className={`relative h-fit bg-paper p-0.5 ${stop.kind === "place" ? "rounded-full" : "rounded-xl"}`}
             >
-              <CategoryMark category={stop.category} kind={stop.kind} />
+              <span className="light-mark flex">
+                <CategoryMark category={stop.category} kind={stop.kind} />
+              </span>
             </span>
             <div className={next ? "pb-9" : ""}>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">

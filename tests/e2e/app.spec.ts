@@ -145,6 +145,23 @@ test("a guest adds a place, an event and a stall, then deletes the account", asy
   await expect(page.getByRole("link", { name: "My trails" })).toHaveCount(0);
 });
 
+test("a light runs along a trail when it opens, and again on a click", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("heading", { name: "Chandni Chowk before lunch", level: 3 }).getByRole("link").click();
+  await expect(page.getByRole("button", { name: "Copy this trail" })).toBeVisible();
+  const firstStop = page.locator("#stop-1");
+  const states = () =>
+    firstStop.evaluate((stop) =>
+      stop.parentElement!.getAnimations({ subtree: true }).map((light) => light.playState),
+    );
+  const allLit = async () => new Set(await states());
+
+  await expect.poll(allLit).toEqual(new Set(["finished"]));
+  await firstStop.locator("[data-light]").last().click();
+  expect(await states()).toContain("running");
+  await expect.poll(allLit).toEqual(new Set(["finished"]));
+});
+
 test("nothing scrolls sideways on a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("/plan");

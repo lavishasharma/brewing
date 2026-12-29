@@ -87,7 +87,7 @@ export function RouteMap({
         });
       }
 
-      for (const p of stops) {
+      for (const [i, p] of stops.entries()) {
         const element = document.createElement(p.href ? "a" : "span");
         if (p.href) element.setAttribute("href", p.href);
         element.textContent = p.text ?? "";
@@ -95,7 +95,11 @@ export function RouteMap({
         element.setAttribute("aria-label", p.label);
         element.className =
           "flex items-center justify-center border-2 border-lead text-xs font-bold tabular-nums";
-        element.style.cssText = `width:${p.text ? 28 : 18}px;height:${p.text ? 28 : 18}px;border-radius:${
+        if (route) {
+          element.classList.add("light-stop");
+          element.dataset.light = "";
+        }
+        element.style.cssText = `--step:${i};width:${p.text ? 28 : 18}px;height:${p.text ? 28 : 18}px;border-radius:${
           p.kind === "place" ? "50%" : "22%"
         };background:${CATEGORY_COLOR[p.category]};color:var(--on-category)`;
         markers.push(new Marker({ element }).setLngLat([p.lng, p.lat]).addTo(map));

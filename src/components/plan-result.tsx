@@ -7,6 +7,7 @@ import { describeSpot, rupees } from "@/lib/spot-text";
 import { formatClock, formatDate } from "@/lib/time";
 import { ActionButton } from "./form";
 import { RouteMap } from "./route-map";
+import { TrailLights } from "./trail-lights";
 import { TrailLine } from "./trail-line";
 
 export function PlanResult({ plan, request }: { plan: Plan; request: PlanRequest }) {
@@ -58,44 +59,46 @@ export function PlanResult({ plan, request }: { plan: Plan; request: PlanRequest
         ))}
       </ul>
 
-      <RouteMap
-        route
-        title="Map of the plan"
-        className="mt-6 h-72"
-        points={stops.map(({ spot }, i) => ({
-          lat: spot.lat,
-          lng: spot.lng,
-          category: spot.category,
-          kind: spot.kind,
-          label: `Stop ${i + 1}: ${spot.name}`,
-          text: String(i + 1),
-          href: `#stop-${i + 1}`,
-        }))}
-      />
-      <div className="mt-8">
-        <TrailLine
-          stops={stops.map((stop, i) => ({
-            key: `${i}-${stop.spot.id}`,
-            name: stop.spot.name,
-            href: `/spots/${stop.spot.id}`,
-            category: stop.spot.category,
-            kind: stop.spot.kind,
-            lat: stop.spot.lat,
-            lng: stop.spot.lng,
-            time: stop.arrive,
-            detail: describeSpot(stop.spot),
-            mapsUrl: googleMapsUrl(stop.spot),
-            body: (
-              <>
-                <p className="mt-2 max-w-prose">{stop.reason}</p>
-                <p className="mt-1 text-sm text-soft">
-                  Until {formatClock(stop.leave)}, about {rupees(stop.spend)}
-                </p>
-              </>
-            ),
+      <TrailLights>
+        <RouteMap
+          route
+          title="Map of the plan"
+          className="mt-6 h-72"
+          points={stops.map(({ spot }, i) => ({
+            lat: spot.lat,
+            lng: spot.lng,
+            category: spot.category,
+            kind: spot.kind,
+            label: `Stop ${i + 1}: ${spot.name}`,
+            text: String(i + 1),
+            href: `#stop-${i + 1}`,
           }))}
         />
-      </div>
+        <div className="mt-8">
+          <TrailLine
+            stops={stops.map((stop, i) => ({
+              key: `${i}-${stop.spot.id}`,
+              name: stop.spot.name,
+              href: `/spots/${stop.spot.id}`,
+              category: stop.spot.category,
+              kind: stop.spot.kind,
+              lat: stop.spot.lat,
+              lng: stop.spot.lng,
+              time: stop.arrive,
+              detail: describeSpot(stop.spot),
+              mapsUrl: googleMapsUrl(stop.spot),
+              body: (
+                <>
+                  <p className="mt-2 max-w-prose">{stop.reason}</p>
+                  <p className="mt-1 text-sm text-soft">
+                    Until {formatClock(stop.leave)}, about {rupees(stop.spend)}
+                  </p>
+                </>
+              ),
+            }))}
+          />
+        </div>
+      </TrailLights>
     </article>
   );
 }

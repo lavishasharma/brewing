@@ -6,6 +6,7 @@ import { ActionButton } from "@/components/form";
 import { RouteMap } from "@/components/route-map";
 import { ShareButton } from "@/components/share-button";
 import { SampleTag, VisibilityTag } from "@/components/tags";
+import { TrailLights } from "@/components/trail-lights";
 import { TrailLine } from "@/components/trail-line";
 import { copyTrail, toggleSave } from "@/lib/actions/trails";
 import { formatDistance, routeMeters } from "@/lib/geo";
@@ -99,7 +100,7 @@ export default async function TrailPage({ params }: Props) {
           {trail.isMine && " Edit the trail to add the first one."}
         </p>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-12">
+        <TrailLights className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-12">
           <div className="lg:order-last">
             <RouteMap
               route
@@ -133,7 +134,7 @@ export default async function TrailPage({ params }: Props) {
               body: <Journal stop={stop} />,
             }))}
           />
-        </div>
+        </TrailLights>
       )}
     </article>
   );
